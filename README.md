@@ -4,7 +4,7 @@
 
 ### *Stability of Visual Decision Models*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-5D6371?style=flat-square&labelColor=262A35)](LICENSE) <!-- TODO: project page badge --> <!-- TODO: arXiv badge -->
+[![Project page](https://img.shields.io/badge/Project_page-VisualDecision-5D6371?style=flat-square&labelColor=262A35)](https://trilarflagz.github.io/VisualDecision/) [![License: MIT](https://img.shields.io/badge/License-MIT-5D6371?style=flat-square&labelColor=262A35)](LICENSE) <!-- TODO: arXiv badge -->
 
 **386** questions · **6,504** versions · **7** sources · **6** domains · **13** conditions · **3** calls per version
 
