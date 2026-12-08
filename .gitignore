@@ -1,0 +1,7 @@
+artifacts/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.pytest_cache/
