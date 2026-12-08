@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title description">
+  <title id="title">Repeat noise and shift in a three-call example</title>
+  <desc id="description">The base chart returns A, A, B. A brighter crop returns B, B, B.
+    Six of the nine pairs disagree. Repeat noise and shift each account for one third of all pairs.</desc>
+  <defs>
+    <style>
+      text { fill: #E8E9ED; font: 400 18px Inter, ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .title { font: 400 28px "Instrument Serif", Georgia, serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .small { font-size: 18px; }
+      .letter { font-size: 24px; font-weight: 500; }
+      .readout { font-size: 22px; }
+      .caption { font-size: 20px; }
+      .muted { fill: #9AA0AE; }
+      .panel { fill: #12141A; stroke: #262A35; }
+      .call { fill-opacity: .16; stroke-opacity: .6; }
+      .choice-a { fill: #2CB3B3; }
+      .choice-b { fill: #C8942D; }
+    </style>
+
+    <clipPath id="chart-crop"><rect width="288" height="104" rx="8"/></clipPath>
+    <g id="bars" fill="currentColor">
+      <rect x="16" y="48" width="48" height="32"/>
+      <rect x="80" y="16" width="48" height="64"/>
+      <rect x="144" y="32" width="48" height="48"/>
+      <rect x="216" y="56" width="48" height="24"/>
+    </g>
+    <g id="call-a">
+      <rect class="call choice-a" width="88" height="48" rx="8" stroke="#2CB3B3"/>
+      <text class="mono letter choice-a" x="44" y="32" text-anchor="middle">A</text>
+    </g>
+    <g id="call-b">
+      <rect class="call choice-b" width="88" height="48" rx="8" stroke="#C8942D"/>
+      <text class="mono letter choice-b" x="44" y="32" text-anchor="middle">B</text>
+    </g>
+    <g id="axis-a">
+      <rect class="call choice-a" width="36" height="36" rx="8" stroke="#2CB3B3"/>
+      <text class="mono letter choice-a" x="18" y="26" text-anchor="middle">A</text>
+    </g>
+    <g id="axis-b">
+      <rect class="call choice-b" width="36" height="36" rx="8" stroke="#C8942D"/>
+      <text class="mono letter choice-b" x="18" y="26" text-anchor="middle">B</text>
+    </g>
+    <g id="call-labels" text-anchor="middle">
+      <text class="mono small muted" x="44">r₁</text>
+      <text class="mono small muted" x="144">r₂</text>
+      <text class="mono small muted" x="244">r₃</text>
+    </g>
+
+    <g id="pair-ab" opacity=".6">
+      <path class="choice-a" d="M0 0H72L0 72Z"/>
+      <path class="choice-b" d="M72 0V72H0Z"/>
+    </g>
+    <rect id="pair-bb" class="choice-b" width="72" height="72" opacity=".6"/>
+    <pattern id="repeat-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#12141A"/>
+      <path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" fill="none" stroke="#9AA0AE" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect x=".5" y=".5" width="1279" height="559" rx="20" fill="#0B0C10" stroke="#262A35"/>
+
+  <g id="base-panel" transform="translate(32 48)">
+    <rect class="panel" width="336" height="272" rx="14"/>
+    <text class="title" x="24" y="40">Base image</text>
+    <g transform="translate(24 64)" clip-path="url(#chart-crop)">
+      <rect width="288" height="104" fill="#191C24"/>
+      <use xlink:href="#bars" color="#5D6371"/>
+      <path d="M0 80H288" stroke="#262A35"/>
+    </g>
+    <use xlink:href="#call-labels" x="24" y="200"/>
+    <use xlink:href="#call-a" x="24" y="208"/>
+    <use xlink:href="#call-a" x="124" y="208"/>
+    <use xlink:href="#call-b" x="224" y="208"/>
+  </g>
+
+  <g id="cross-pairs">
+    <text class="small muted" x="666" y="32" text-anchor="middle">variant calls</text>
+    <text class="small muted" transform="translate(432 210) rotate(-90)" text-anchor="middle">base calls</text>
+    <g text-anchor="end">
+      <text class="mono small muted" x="562" y="71">r₁</text>
+      <text class="mono small muted" x="640" y="71">r₂</text>
+      <text class="mono small muted" x="718" y="71">r₃</text>
+      <text class="mono small muted" x="496" y="138">r₁</text>
+      <text class="mono small muted" x="496" y="216">r₂</text>
+      <text class="mono small muted" x="496" y="294">r₃</text>
+    </g>
+    <use xlink:href="#axis-b" x="570" y="48"/>
+    <use xlink:href="#axis-b" x="648" y="48"/>
+    <use xlink:href="#axis-b" x="726" y="48"/>
+    <use xlink:href="#axis-a" x="508" y="114"/>
+    <use xlink:href="#axis-a" x="508" y="192"/>
+    <use xlink:href="#axis-b" x="508" y="270"/>
+    <g transform="translate(552 96)">
+      <use xlink:href="#pair-ab"/>
+      <use xlink:href="#pair-ab" x="78"/>
+      <use xlink:href="#pair-ab" x="156"/>
+      <use xlink:href="#pair-ab" y="78"/>
+      <use xlink:href="#pair-ab" x="78" y="78"/>
+      <use xlink:href="#pair-ab" x="156" y="78"/>
+      <use xlink:href="#pair-bb" y="156"/>
+      <use xlink:href="#pair-bb" x="78" y="156"/>
+      <use xlink:href="#pair-bb" x="156" y="156"/>
+    </g>
+    <text x="666" y="352" text-anchor="middle">9 base–variant pairs</text>
+  </g>
+
+  <g id="variant-panel" transform="translate(912 48)">
+    <rect class="panel" width="336" height="272" rx="14"/>
+    <text class="title" x="0" y="40" transform="translate(24 0) scale(.87 1)">Answer-preserving variant</text>
+    <g transform="translate(24 64)" clip-path="url(#chart-crop)">
+      <rect width="288" height="104" fill="#5D6371"/>
+      <g transform="translate(-32 0) scale(1.2)">
+        <use xlink:href="#bars" color="#E8E9ED"/>
+        <path d="M0 80H288" stroke="#5D6371"/>
+      </g>
+    </g>
+    <use xlink:href="#call-labels" x="24" y="200"/>
+    <use xlink:href="#call-b" x="24" y="208"/>
+    <use xlink:href="#call-b" x="124" y="208"/>
+    <use xlink:href="#call-b" x="224" y="208"/>
+  </g>
+
+  <g id="disagreement-breakdown" text-anchor="middle">
+    <path d="M1 368H1279" stroke="#262A35"/>
+    <text class="mono readout" x="640" y="408" xml:space="preserve" aria-label="W₀ = 0.67   Wₜ = 0.00   C = 0.67   B = 0.33   S = 0.33">W₀ = 0.67   W<tspan font-size="15" dy="3">t</tspan><tspan dy="-3"> = 0.00   C = 0.67   B = 0.33   S = 0.33</tspan></text>
+    <rect x="64" y="440" width="1152" height="20" rx="4" fill="#191C24" stroke="#262A35"/>
+    <path d="M68 440H448V460H68Q64 460 64 456V444Q64 440 68 440Z" fill="url(#repeat-hatch)"/>
+    <rect x="448" y="440" width="384" height="20" fill="#E8E9ED"/>
+    <path d="M832 436V464" stroke="#E8E9ED" stroke-width="1.5"/>
+    <text class="mono small" x="832" y="432">C</text>
+    <text class="mono small muted" x="64" y="488">0</text>
+    <text class="mono small" x="256" y="488" xml:space="preserve" aria-label="repeat noise  B = (W₀ + Wₜ)/2">repeat noise  B = (W₀ + W<tspan font-size="13" dy="3">t</tspan><tspan dy="-3">)/2</tspan></text>
+    <text class="mono small" x="640" y="488" xml:space="preserve">shift  S = C − B</text>
+    <text class="mono small muted" x="1216" y="488">1</text>
+    <text class="muted caption" x="640" y="536">Disagreement across versions (C) mixes repeat noise with a real shift. VisualDecision separates them.</text>
+  </g>
+</svg>
