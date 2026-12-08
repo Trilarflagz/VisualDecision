@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="VisualDecision answer grid">
+  <defs>
+    <linearGradient id="ab" x2="100%" y2="100%"><stop offset=".5" stop-color="#2CB3B3"/><stop offset=".5" stop-color="#C8942D"/></linearGradient>
+    <linearGradient id="ac" x2="100%" y2="100%"><stop offset=".5" stop-color="#2CB3B3"/><stop offset=".5" stop-color="#C5547C"/></linearGradient>
+    <linearGradient id="cd" x2="100%" y2="100%"><stop offset=".5" stop-color="#C5547C"/><stop offset=".5" stop-color="#8D75EB"/></linearGradient>
+  </defs>
+  <rect x="0"  y="0"  width="10" height="10" rx="2" fill="url(#ab)"/>
+  <rect x="11" y="0"  width="10" height="10" rx="2" fill="#C8942D"/>
+  <rect x="22" y="0"  width="10" height="10" rx="2" fill="#C8942D"/>
+  <rect x="0"  y="11" width="10" height="10" rx="2" fill="url(#ac)"/>
+  <rect x="11" y="11" width="10" height="10" rx="2" fill="#2CB3B3"/>
+  <rect x="22" y="11" width="10" height="10" rx="2" fill="#8D75EB"/>
+  <rect x="0"  y="22" width="10" height="10" rx="2" fill="#C5547C"/>
+  <rect x="11" y="22" width="10" height="10" rx="2" fill="url(#cd)"/>
+  <rect x="22" y="22" width="10" height="10" rx="2" fill="#8D75EB"/>
+</svg>

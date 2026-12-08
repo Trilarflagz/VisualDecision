@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisualDecision: Stability of Visual Decision Models</title>
+  <meta name="description" content="Explore how VisualDecision separates disagreement across repeated visual decisions from the shift caused by an answer-preserving change.">
+  <meta property="og:title" content="VisualDecision: Stability of Visual Decision Models">
+  <meta property="og:description" content="Three calls on a base image. Three on a variant. Measure how much the change moves the answer.">
+  <meta property="og:url" content="https://trilarflagz.github.io/VisualDecision/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://trilarflagz.github.io/VisualDecision/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://trilarflagz.github.io/VisualDecision/assets/og.jpg">
+  <meta name="theme-color" content="#0B0C10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.9a10.1 10.1 0 0 0-3.2 19.7c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1.9 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.2-4.7-1.1-4.7-5 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a10 10 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.9-2.4 4.8-4.7 5 .4.4.7 1 .7 2v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 12 1.9Z"/></symbol>
+  </svg>
+  <a class="skip" href="#idea">Skip to the idea</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><img src="assets/favicon.svg" width="28" height="28" alt="">VisualDecision</a>
+      <div class="nav-links">
+        <a href="#idea">Idea</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#changes">Changes</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#code">Code</a>
+        <a href="#cite">Cite</a>
+      </div>
+      <a class="github" href="https://github.com/Trilarflagz/VisualDecision" aria-label="VisualDecision on GitHub"><svg class="icon" viewBox="0 0 24 24" role="img" aria-label="GitHub"><use href="#github-mark"/></svg></a>
+    </div>
+  </nav>
+  <main>
+    <section class="hero" id="top" aria-labelledby="title">
+      <canvas id="board" role="img" aria-label="A field of repeated A, B, C and D choices."></canvas>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">R3 STABILITY BENCHMARK</p>
+          <h1 id="title">VisualDecision</h1>
+          <p class="subtitle">Stability of Visual Decision Models</p>
+          <p class="hero-lede">Ask a visual decision model the same question three times. Change the image without changing the answer, and ask three more times. VisualDecision measures how much the choice moves, and how much of that movement the change itself causes.</p>
+          <!-- TODO: authors -->
+          <div class="actions">
+            <a class="button primary" href="https://github.com/Trilarflagz/VisualDecision"><svg class="icon" viewBox="0 0 24 24" role="img" aria-label="GitHub"><use href="#github-mark"/></svg> Code</a>
+            <button type="button" class="button" aria-disabled="true" disabled>Paper <span class="soon">soon</span></button>
+            <!-- TODO: arXiv link -->
+            <a class="button" href="#cite">Cite</a>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#idea">↓ 01 The idea</a>
+      </div>
+    </section>
+    <section class="section" id="idea"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">01 / THE IDEA</p>
+        <h2>Did the change move the answer, or was it already moving?</h2>
+        <p class="lede">Models do not always repeat themselves. One answer on the original image against one answer on a variant mixes two things: the disagreement repetition alone produces, and the disagreement the change adds. With three calls on each side, VisualDecision measures both and separates them.</p>
+      </header>
+      <div class="idea-layout">
+        <div class="definitions">
+          <article class="definition"><span class="symbol" aria-hidden="true">W</span><div>
+            <h3>Within-version disagreement</h3><p>The share of pairs of distinct calls on the same input that disagree.</p>
+            <div class="formula"><span data-tex="W_t = 1-\frac{\sum_a n_{ta}(n_{ta}-1)}{n_t(n_t-1)}"></span></div>
+          </div></article>
+          <article class="definition"><span class="symbol" aria-hidden="true">C</span><div>
+            <h3>Base–variant disagreement</h3><p>The share of the nine base × variant call pairs that disagree.</p>
+            <div class="formula"><span data-tex="C_{0t}=\frac{1}{n_0 n_t}\sum_{r,s}\mathbf{1}[Y_{0r}\ne Y_{ts}]"></span></div>
+          </div></article>
+          <article class="definition"><span class="symbol" aria-hidden="true">B</span><div>
+            <h3>The repeat baseline</h3><p>The mean within-version disagreement across the base and the variant.</p>
+            <div class="formula"><span data-tex="B_{0t}=\tfrac12(W_0+W_t)"></span></div>
+          </div></article>
+          <article class="definition"><span class="symbol" aria-hidden="true">S</span><div>
+            <h3>The shift</h3><p>The disagreement left after subtracting the repeat baseline.</p>
+            <div class="formula"><span data-tex="S_{0t}=C_{0t}-B_{0t}"></span></div>
+            <p>Its population counterpart, <span data-tex="\tfrac12\sum_a\big(p_0(a)-p_t(a)\big)^2"></span>, is zero exactly when the change leaves the distribution of choices untouched. Finite-repeat estimates can dip below zero and are reported as computed.</p>
+          </div></article>
+        </div>
+        <div class="widget card" id="playground">
+          <h3>R3 playground</h3>
+          <p class="instruction">Click a tile to change its answer. ∅ excludes a call.</p>
+          <div class="calls">
+            <span></span><small>r₁</small><small>r₂</small><small>r₃</small>
+            <strong>Base</strong>
+            <button type="button" class="call" data-choice="A" aria-label="Base call 1, A">A</button>
+            <button type="button" class="call" data-choice="A" aria-label="Base call 2, A">A</button>
+            <button type="button" class="call" data-choice="B" aria-label="Base call 3, B">B</button>
+            <strong>Variant</strong>
+            <button type="button" class="call" data-choice="B" aria-label="Variant call 1, B">B</button>
+            <button type="button" class="call" data-choice="B" aria-label="Variant call 2, B">B</button>
+            <button type="button" class="call" data-choice="B" aria-label="Variant call 3, B">B</button>
+          </div>
+          <div class="pair-analysis">
+            <div><h4 class="mini-label">Base × variant</h4><div class="cross-grid" role="group" aria-label="Base calls down, variant calls across"></div></div>
+            <div aria-live="polite" aria-atomic="true" class="results">
+              <dl>
+                <div><dt>W₀</dt><dd id="value-0"></dd></div>
+                <div><dt>Wₜ</dt><dd id="value-1"></dd></div>
+                <div><dt>C</dt><dd id="value-2"></dd></div>
+                <div><dt>B</dt><dd id="value-3"></dd></div>
+                <div><dt>S</dt><dd id="value-4"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="decomposition">
+            <div class="bar">
+              <span class="bar-segments"><span class="baseline"></span><span class="shift"></span></span>
+              <span class="tick"><b>C</b></span>
+            </div>
+            <div class="scale"><span>0</span><span>1</span></div>
+            <p class="bar-note"></p>
+          </div>
+          <div class="presets" role="group" aria-label="Playground presets">
+            <button type="button" data-preset="AAAAAA">Stable</button>
+            <button type="button" data-preset="ABAABA">Noise only</button>
+            <button type="button" data-preset="AAABBB">Pure shift</button>
+            <button type="button" data-preset="AABBBB">Noise + shift</button>
+            <button type="button" data-preset="A∅BBBB">Failed call</button>
+          </div>
+          <p class="caption">C counts disagreement over every base–variant pair. B is what repetition alone predicts. S is what the change adds.</p>
+        </div>
+      </div>
+    </div></section>
+    <section class="section" id="benchmark"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">02 / BENCHMARK</p>
+        <h2>Seven sources. Six domains. 6,504 versions.</h2>
+        <p class="lede">Each of the 386 questions keeps its native source image and answer. Visual versions change the image in ways that keep the answer. Other versions vary the wording or the order of the choices, or serve as rendering and compositing controls.</p>
+      </header>
+      <dl class="counts">
+        <div><dt>questions</dt><dd data-count="386">386</dd></div>
+        <div><dt>versions</dt><dd data-count="6504">6,504</dd></div>
+        <div><dt>sources</dt><dd data-count="7">7</dd></div>
+        <div><dt>domains</dt><dd data-count="6">6</dd></div>
+        <div><dt>conditions</dt><dd data-count="13">13</dd></div>
+        <div><dt>calls per version</dt><dd data-count="3">3</dd></div>
+      </dl>
+      <div class="domains">
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Natural scenes"><circle cx="19" cy="8" r="3"/><path d="m2 21 7-10 6 8 4-5 7 8H2z"/></svg>
+          <h3>Natural scenes</h3>
+          <p class="domain-summary">Objects, attributes and relations in photographs.</p>
+          <p><a href="https://cs.stanford.edu/people/dorarad/gqa/download.html">GQA</a></p>
+        </article>
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Scene text"><rect x="2.5" y="5" width="23" height="14" rx="2"/><path d="M14 19v7M8 15l2-6 2 6m-3-2h2m5-4v6m0-6h2a1.5 1.5 0 0 1 0 3h-2 2a1.5 1.5 0 0 1 0 3h-2"/></svg>
+          <h3>Scene text</h3>
+          <p class="domain-summary">Questions answered by reading text in photographs.</p>
+          <p><a href="https://textvqa.org/dataset/">TextVQA</a></p>
+        </article>
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Documents"><path d="M6 2h11l5 5v19H6zM17 2v6h5M10 12h8m-8 4h8m-8 4h5"/></svg>
+          <h3>Documents</h3>
+          <p class="domain-summary">Questions about scanned document pages.</p>
+          <p><a href="https://www.docvqa.org/datasets/docvqa">DocVQA</a></p>
+        </article>
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Charts"><path d="M3 3v21h23M7 20v-5h3v5m4 0v-8h3v8m4 0V9h3v11M6 11l6-4 4 1 7-5"/></svg>
+          <h3>Charts</h3>
+          <p class="domain-summary">Values and comparisons read from charts and plots.</p>
+          <p><a href="https://github.com/vis-nlp/ChartQA">ChartQA</a> <span>·</span> <a href="https://github.com/NiteshMethani/PlotQA">PlotQA</a></p>
+        </article>
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Scientific diagrams"><rect x="2" y="10" width="7" height="7" rx="2"/><circle cx="22" cy="5" r="3"/><circle cx="22" cy="23" r="3"/><path d="m9 12 8-6m-4 0 4-.5-.5 4M9 15l8 6m-4 0 4 .5-.5-4"/></svg>
+          <h3>Scientific diagrams</h3>
+          <p class="domain-summary">Grade-school science diagrams.</p>
+          <p><a href="https://registry.opendata.aws/allenai-diagrams/">AI2D</a></p>
+        </article>
+        <article class="card domain">
+          <svg viewBox="0 0 28 28" role="img" aria-label="Geometry"><path d="m3 23 19-19 3 19H3zm8 0a8 8 0 0 0-2.4-5.6M21 18h3"/></svg>
+          <h3>Geometry</h3>
+          <p class="domain-summary">Geometry problems with labelled diagrams.</p>
+          <p><a href="https://github.com/lupantech/InterGPS">Geometry3K</a></p>
+        </article>
+      </div>
+      <p class="footnote">Construction used deterministic checks, model review of visual evidence, and independent model review of authored choices, without human verification. The benchmark is exploratory.</p>
+    </div></section>
+    <section class="section" id="changes"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">03 / CHANGES</p>
+        <h2>Change the picture. Keep the answer.</h2>
+        <p class="lede">Visual versions change framing, photometry, image quality or chart style. Language versions change the wording or the order of the choices. The correct choice never changes.</p>
+      </header>
+      <div class="demo card" data-mode="original">
+        <div class="chips" role="group" aria-label="Choose an answer-preserving change">
+          <button type="button" aria-pressed="true" data-mode="original">Original</button>
+          <button type="button" aria-pressed="false" data-mode="framing">Framing</button>
+          <button type="button" aria-pressed="false" data-mode="photometry">Photometry</button>
+          <button type="button" aria-pressed="false" data-mode="image-quality">Image quality</button>
+          <button type="button" aria-pressed="false" data-mode="chart-style">Chart style</button>
+          <button type="button" aria-pressed="false" data-mode="wording">Wording</button>
+          <button type="button" aria-pressed="false" data-mode="choice-order">Choice order</button>
+        </div>
+        <div class="demo-columns">
+          <figure class="chart"><h3>Riders per day</h3><div class="chart-window">
+              <svg viewBox="0 0 400 230" role="img" aria-label="Riders per day by station. East has the most riders, followed by South, North and West.">
+                <defs>
+                  <filter id="paper-noise" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+                    <feColorMatrix type="saturate" values="0"/>
+                  </filter>
+                  <filter id="gamma"><feComponentTransfer><feFuncR type="gamma" exponent=".9"/><feFuncG type="gamma" exponent=".9"/><feFuncB type="gamma" exponent=".9"/></feComponentTransfer></filter>
+                </defs>
+                <g class="vertical-bars">
+                  <g class="chart-lines"><path d="M36 38H364M36 72H364M36 106H364M36 140H364M36 174H364"/></g>
+                  <rect x="53" y="90" width="42" height="84"/><text x="74" y="196">North</text>
+                  <rect x="137" y="38" width="42" height="136"/><text x="158" y="196">East</text>
+                  <rect x="221" y="72" width="42" height="102"/><text x="242" y="196">South</text>
+                  <rect x="305" y="100" width="42" height="74"/><text x="326" y="196">West</text>
+                </g>
+                <g class="horizontal-bars">
+                  <g class="chart-lines"><path d="M87 25V201M150 25V201M213 25V201M276 25V201M339 25V201"/></g>
+                  <text x="72" y="51">North</text><rect x="87" y="34" width="155" height="24" rx="12"/>
+                  <text x="72" y="95">East</text><rect x="87" y="78" width="252" height="24" rx="12"/>
+                  <text x="72" y="139">South</text><rect x="87" y="122" width="189" height="24" rx="12"/>
+                  <text x="72" y="183">West</text><rect x="87" y="166" width="137" height="24" rx="12"/>
+                </g>
+                <rect class="chart-noise" width="400" height="230" filter="url(#paper-noise)"/>
+              </svg>
+            </div><figcaption>Answer: East — unchanged</figcaption></figure>
+          <div class="question"><h3 id="station-question">Which station has the most riders per day?</h3>
+            <ol class="options">
+              <li><span class="option-tile" data-choice="A">A</span>North</li>
+              <li class="correct"><span class="option-tile" data-choice="B">B</span>East<small>answer</small></li>
+              <li><span class="option-tile" data-choice="C">C</span>South</li>
+              <li><span class="option-tile" data-choice="D">D</span>West</li>
+            </ol>
+            <p class="order-note" hidden>East: displayed B → C, canonical answer unchanged</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+    <section class="section" id="conditions"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">04 / CONDITIONS</p>
+        <h2>Eight decision models. Five generative controls.</h2>
+        <p class="lede">Native conditions are decision APIs or open models with a decision head: they return a choice and a probability for every displayed option. Seven are paired with a matched generative model, decoded greedily with thinking off. Each pair compares complete systems, not a single swapped component.</p>
+      </header>
+      <div class="pair-map">
+        <svg class="connectors" role="img" aria-label="Seven pairings between native decision models and generative controls"></svg>
+        <div class="native-list"><h3 class="column-label">Native decisions</h3>
+          <div class="condition card" id="openai_decisions" data-partner="luna_responses_greedy" tabindex="0">
+            <strong>OpenAI Decisions API · gpt-6-luna</strong>
+            <div><code>openai_decisions</code><small>hosted API</small></div>
+          </div>
+          <div class="condition card" id="d1" data-partner="lfm_greedy" tabindex="0">
+            <strong>LiquidAI/d1-3B</strong>
+            <div><code>d1</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="clef" data-partner="qwen35_greedy" tabindex="0">
+            <strong>Cloudflare/clef-flash</strong>
+            <div><code>clef</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="d3" data-partner="qwen35_greedy" tabindex="0">
+            <strong>vllm-sr/d3-flash</strong>
+            <div><code>d3</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="jev_omni" data-partner="gemma4_greedy" tabindex="0">
+            <strong>akhilaaa3/Jev-Omni</strong>
+            <div><code>jev_omni</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="autotrust" data-partner="qwen38_greedy" tabindex="0">
+            <strong>autotrust/JEV-27B-VL</strong>
+            <div><code>autotrust</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="pplx_decider" data-partner="qwen38_greedy" tabindex="0">
+            <strong>perplexity-ai/pplx-decider-v1.2</strong>
+            <div><code>pplx_decider</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="typesafe_jev" data-partner="" tabindex="0">
+            <strong>TypeSafe jev-1.14.0</strong>
+            <div><code>typesafe_jev</code><small>hosted API, unpaired</small></div>
+          </div>
+        </div>
+        <div class="control-list"><h3 class="column-label">Generative controls</h3>
+          <div class="condition card" id="luna_responses_greedy" tabindex="0">
+            <strong>OpenAI Responses API · gpt-6-luna</strong>
+            <div><code>luna_responses_greedy</code><small>hosted API</small></div>
+          </div>
+          <div class="condition card" id="lfm_greedy" tabindex="0">
+            <strong>LiquidAI/LFM2.5-VL-3B</strong>
+            <div><code>lfm_greedy</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="qwen35_greedy" tabindex="0">
+            <strong>Qwen/Qwen3.5-9B</strong>
+            <div><code>qwen35_greedy</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="gemma4_greedy" tabindex="0">
+            <strong>google/gemma-4-12B-it</strong>
+            <div><code>gemma4_greedy</code><small>open weights</small></div>
+          </div>
+          <div class="condition card" id="qwen38_greedy" tabindex="0">
+            <strong>Qwen/Qwen3.8-27B</strong>
+            <div><code>qwen38_greedy</code><small>open weights</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Every condition gets three requests per version, with thinking off. An extractor that sees neither the image nor the gold answer maps each generative answer to one of the displayed choices.</p>
+    </div></section>
+    <section class="section" id="questions"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">05 / QUESTIONS</p>
+        <h2>Four questions.</h2>
+      </header>
+      <div class="questions">
+        <article class="card rq">
+          <span>RQ1</span>
+          <div><h3>Repeat stability</h3><p>How much do choices and native probabilities vary across repeated calls on the same input?</p></div>
+        </article>
+        <article class="card rq">
+          <span>RQ2</span>
+          <div><h3>Visual sensitivity</h3><p>Do answer-preserving visual changes produce more disagreement than repetition alone, and which changes matter most?</p></div>
+        </article>
+        <article class="card rq">
+          <span>RQ3</span>
+          <div><h3>Harm and rescue</h3><p>When a change moves the answer, does it turn right into wrong, wrong into right, or one wrong answer into another?</p></div>
+        </article>
+        <article class="card rq">
+          <span>RQ4</span>
+          <div><h3>Using instability</h3><p>Does disagreement predict errors, and, at the same number of calls, does voting across image versions beat voting across repeats?</p></div>
+        </article>
+      </div>
+    </div></section>
+    <section class="section" id="code"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">06 / CODE</p>
+        <h2>From official sources to every table.</h2>
+        <p class="lede">From the official source downloads and a per-version recipe table, the code rebuilds every version, runs each condition, maps generative answers to choices and recomputes the tables.</p>
+      </header>
+      <div class="pipeline">
+        <article class="step">
+          <div class="step-text"><h3>Install</h3><p>From the repository root, create and activate a Python environment.</p></div>
+          <div class="step-code"><div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre></div></div>
+        </article>
+        <article class="step">
+          <div class="step-text"><h3><span>01</span> Prepare sources</h3><p>Unpack each source under <code>downloads/&lt;source&gt;/</code> and save the recipe table as <code>recipes.jsonl</code>.</p></div>
+          <div class="step-code"><div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>for source in gqa textvqa docvqa chartqa plotqa ai2d geometry3k; do
+  python -m scripts.prepare_sources --source "$source" --root "downloads/$source" \
+    --versions recipes.jsonl --out "artifacts/sources/$source.jsonl"
+done</code></pre></div></div>
+        </article>
+        <article class="step">
+          <div class="step-text"><h3><span>02</span> Build versions</h3><p>Build the version rows and images from the recipes and source indexes.</p></div>
+          <div class="step-code"><div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>python -m scripts.build_versions --versions recipes.jsonl --sources artifacts/sources --out artifacts/built</code></pre></div></div>
+        </article>
+        <article class="step">
+          <div class="step-text"><h3><span>03</span> Collect R3 observations</h3><p>Prepare the <a href="https://github.com/Trilarflagz/VisualDecision/blob/main/docs/data.md#statistics-bundle">study bundle</a>, run each condition and extract choices from generative answers.</p></div>
+          <div class="step-code"><div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>python -m scripts.run --versions artifacts/built/versions.jsonl --images artifacts/built/images \
+  --condition d1 --out artifacts/study/conditions/d1/observations.jsonl</code></pre></div>
+          <div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>python -m scripts.run --versions artifacts/built/versions.jsonl --images artifacts/built/images \
+  --condition lfm_greedy --out artifacts/lfm_greedy.jsonl
+python -m scripts.extract --versions artifacts/built/versions.jsonl --run artifacts/lfm_greedy.jsonl \
+  --out artifacts/study/conditions/lfm_greedy/observations.jsonl</code></pre></div></div>
+        </article>
+        <article class="step">
+          <div class="step-text"><h3><span>04</span> Analyze</h3><p>Write the aggregate tables and paired-voting results from the study bundle.</p></div>
+          <div class="step-code"><div class="code-block"><button type="button" class="copy" aria-label="Copy command">Copy</button><pre tabindex="0"><code>python -m scripts.analyze --bundle artifacts/study --out artifacts/tables</code></pre></div></div>
+        </article>
+      </div>
+      <div class="resources"><a href="https://github.com/Trilarflagz/VisualDecision">Repository</a><a href="https://github.com/Trilarflagz/VisualDecision/blob/main/docs/metrics.md">Metric definitions</a><a href="https://github.com/Trilarflagz/VisualDecision/blob/main/docs/data.md">Data formats</a></div>
+    </div></section>
+    <section class="section" id="cite"><div class="container">
+      <header class="section-head">
+        <p class="eyebrow">07 / CITE</p>
+        <h2>Cite.</h2>
+      </header>
+      <!-- TODO: authors and arXiv entry -->
+      <div class="code-block"><button type="button" class="copy" aria-label="Copy citation">Copy</button><pre tabindex="0"><code>@misc{visualdecision2026,
+  title        = {VisualDecision: Stability of Visual Decision Models},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Trilarflagz/VisualDecision}}
+}</code></pre></div>
+    </div></section>
+  </main>
+  <footer><div class="container footer-inner"><div><p>Code released under the MIT licence. Source datasets keep their upstream licences.</p><p>© 2026 The VisualDecision Authors</p></div><a href="https://github.com/Trilarflagz/VisualDecision"><svg class="icon" viewBox="0 0 24 24" role="img" aria-label="GitHub"><use href="#github-mark"/></svg> GitHub</a></div></footer>
+</body>
+</html>
