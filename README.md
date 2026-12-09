@@ -21,11 +21,11 @@ Change any of the six answers to see how repeat noise and visual shift contribut
 
 ## Overview
 
-VisualDecision covers 386 questions and 6,504 versions from seven sources across six domains. Visual variants change framing, photometry, image quality or chart style. Other versions vary wording or choice order, or provide rendering and compositing controls.
+VisualDecision is an exploratory benchmark covering 386 questions and 6,504 versions from seven sources across six domains. Visual variants change framing, photometry, image quality or chart style. Other versions vary wording or choice order, or provide rendering and compositing controls.
 
 The 13 conditions include eight native decision APIs or heads and five paired greedy generative controls. Each receives three calls per version. A blind extractor maps free responses to displayed choices. To estimate the shift, we subtract mean within-version disagreement from base–variant disagreement.
 
-Three annotators independently reviewed all 5,561 visual variants across 382 questions. For each variant, they compared the edited image with the original alongside the question, options, and reference answer. They checked that the edit looked natural, that the reference answer remained uniquely correct, and that the visual evidence needed to answer the question was preserved. The annotators did not see model predictions or answer changes. Every variant was accepted by at least two of the three annotators.
+Three annotators independently reviewed all 5,561 visual variants across 382 questions. For each variant, they compared the edited image with its matched baseline and consulted the question, options, and reference answer. They checked that the edit looked natural, that the reference answer remained uniquely correct, and that the visual evidence needed to answer the question was preserved. The annotators did not see model predictions or answer changes. Every variant was accepted by at least two of the three annotators.
 
 ## What we measure
 
