@@ -1,76 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="698" viewBox="0 0 660 698"
-     role="img" aria-labelledby="workflow-title workflow-description">
-  <title id="workflow-title">From source datasets to VisualDecision results</title>
-  <desc id="workflow-description">Seven source datasets and per-version recipes yield 6,504 versions of
-    386 questions. Each of 13 conditions is called three times per version. The eight native
-    conditions record choices and probabilities directly. The five generative controls produce
-    free text that a blind extractor maps to choices. Analysis combines the observation files
-    with study metadata and writes aggregate CSV tables and paired-voting results in JSON.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="188" viewBox="0 0 600 188"
+     role="img" aria-labelledby="title description">
+  <title id="title">VisualDecision data workflow</title>
+  <desc id="description">Seven source datasets and per-version recipes yield 6,504 versions of
+    386 questions. Each condition runs three times per version. The eight native conditions
+    return choices and probabilities directly. For the five generative controls, a blind
+    extractor maps free text to choices. Analysis combines the observations with study metadata
+    and produces aggregate CSV tables and paired-voting JSON.</desc>
   <defs>
     <style>
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f0f3; }
-      .name { font-size: 24px; font-weight: 600; }
-      .detail { font-size: 19px; fill: #bdc2ce; }
-      .command { font: 600 21px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .native { fill: #74d8d1; }
-      .greedy { fill: #edbd65; }
-      .panel { fill: #1a1d25; stroke: #3e4351; stroke-width: 1.25; }
-      .edge { fill: none; stroke: #8e95a4; stroke-width: 2.5; stroke-linejoin: round; }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; }
+      .heading { fill: #f0f0f3; font-size: 16px; font-weight: 600; }
+      .label { fill: #edf0f5; font-size: 14px; font-weight: 600; }
+      .detail { fill: #c2c7d3; font-size: 13px; }
+      .panel { fill: #1a1d25; stroke: #414651; }
+      .edge { fill: none; stroke: #8e95a4; stroke-width: 1.6; stroke-linejoin: round; }
     </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
-            markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M0 0 10 5 0 10Z" fill="#8e95a4"/>
-    </marker>
-    <marker id="native-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
-            markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M0 0 10 5 0 10Z" fill="#53bfb9"/>
-    </marker>
-    <marker id="generative-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
-            markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M0 0 10 5 0 10Z" fill="#d8a650"/>
+    <marker id="arrow" viewBox="0 0 6 8" refX="5" refY="4" markerWidth="6" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0l6 4-6 4z" fill="#8e95a4"/>
     </marker>
   </defs>
 
-  <rect width="660" height="698" rx="16" fill="#12141a"/>
+  <rect width="600" height="188" rx="12" fill="#12141a"/>
+  <text class="heading" x="92" y="30">Build versions</text>
+  <text class="heading" x="300" y="30">Run · 3 calls per version</text>
+  <text class="heading" x="508" y="30">Analyze</text>
 
-  <!-- Build the model inputs from the upstream records and version recipes. -->
-  <g text-anchor="middle">
-    <text class="name" x="330" y="42">Source datasets + version recipes</text>
-    <text class="detail" x="330" y="72">GQA · TextVQA · DocVQA · ChartQA · PlotQA · AI2D · Geometry3K</text>
-    <path class="edge" d="M330 85v29" marker-end="url(#arrow)"/>
-    <rect class="panel" x="27" y="117" width="606" height="82" rx="11"/>
-    <text class="command" x="330" y="150">prepare_sources → build_versions</text>
-    <text class="detail" x="330" y="179">386 questions · 6,504 versions with images</text>
-    <path class="edge" d="M330 199v26" marker-end="url(#arrow)"/>
-    <text class="command" x="330" y="254">run</text>
-    <text class="detail" x="330" y="281">3 calls per condition and version</text>
-  </g>
+  <rect class="panel" x="14" y="58" width="156" height="100" rx="8"/>
+  <text class="label" x="92" y="83">7 datasets + recipes</text>
+  <path d="M31 95h122" stroke="#414651"/>
+  <text class="detail" x="92" y="118">386 questions</text>
+  <text class="detail" x="92" y="140">6,504 versions</text>
 
-  <!-- The native branch bypasses the text-extraction step. -->
-  <path class="edge" d="M330 292v11M330 303H175v23" marker-end="url(#arrow)"/>
-  <path class="edge" d="M330 303h155v23" marker-end="url(#arrow)"/>
-  <g text-anchor="middle">
-    <rect x="27" y="329" width="296" height="76" rx="11" fill="#17272a" stroke="#36716f"/>
-    <text class="name native" x="175" y="361">8 native conditions</text>
-    <text class="detail" x="175" y="386">Choices + probabilities</text>
-    <rect x="337" y="329" width="296" height="76" rx="11" fill="#2a251d" stroke="#80673e"/>
-    <text class="name greedy" x="485" y="361">5 generative controls</text>
-    <text class="detail" x="485" y="386">Free-text answers</text>
-    <path d="M485 405v25" fill="none" stroke="#d8a650" stroke-width="2.5" marker-end="url(#generative-arrow)"/>
-    <rect x="337" y="433" width="296" height="68" rx="11" fill="#2a251d" stroke="#80673e"/>
-    <text class="command greedy" x="485" y="461">extract</text>
-    <text class="detail" x="485" y="485">Blind text-to-choice mapping</text>
-  </g>
-  <path d="M175 405v116" fill="none" stroke="#53bfb9" stroke-width="2.5" marker-end="url(#native-arrow)"/>
-  <path d="M485 501v20" fill="none" stroke="#d8a650" stroke-width="2.5" marker-end="url(#generative-arrow)"/>
+  <path class="edge" d="M170 108h13M183 108V76h11" marker-end="url(#arrow)"/>
+  <path class="edge" d="M183 108v32h11" marker-end="url(#arrow)"/>
+  <rect x="198" y="50" width="204" height="52" rx="8" fill="#17272a" stroke="#36716f"/>
+  <text class="label" x="300" y="72" style="fill:#74d8d1">8 native conditions</text>
+  <text class="detail" x="300" y="91">Choices + probabilities</text>
+  <rect x="198" y="114" width="204" height="52" rx="8" fill="#2a251d" stroke="#80673e"/>
+  <text class="label" x="300" y="136" style="fill:#edbd65">5 generative controls</text>
+  <text class="detail" x="300" y="155">Free text → blind extraction</text>
 
-  <!-- The statistics bundle is distinct from the model-ready versions file. -->
-  <g text-anchor="middle">
-    <rect class="panel" x="27" y="524" width="606" height="75" rx="11"/>
-    <text class="name" x="330" y="554">Statistics bundle</text>
-    <text class="detail" x="330" y="581">Per-condition observations + five study metadata files</text>
-    <path class="edge" d="M330 599v22" marker-end="url(#arrow)"/>
-    <text class="command" x="330" y="650">analyze</text>
-    <text class="detail" x="330" y="675">Aggregate CSV tables + paired-voting JSON</text>
-  </g>
+  <path class="edge" d="M402 76h14v64h-14M416 108h10" marker-end="url(#arrow)"/>
+  <rect class="panel" x="430" y="58" width="156" height="100" rx="8"/>
+  <text class="label" x="508" y="82">Observations</text>
+  <text class="detail" x="508" y="102">+ study metadata</text>
+  <path d="M447 113h122" stroke="#414651"/>
+  <text class="detail" x="508" y="139">CSV tables + JSON</text>
 </svg>

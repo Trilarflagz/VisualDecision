@@ -12,7 +12,7 @@
 
 <img src="docs/assets/teaser.svg" width="100%" alt="Three calls return A, A, B on the base image and B, B, B on its variant, and the nine cross-version pairs show how repeat noise and shift contribute to disagreement.">
 
-**[Try the interactive example →](https://trilarflagz.github.io/VisualDecision/#playground)**<br>
+**[Try now](https://trilarflagz.github.io/VisualDecision/#playground)**<br>
 Change any of the six answers to see how repeat noise and visual shift contribute to disagreement.
 
 </div>
@@ -91,7 +91,9 @@ python -m pip install -r requirements.txt
 **Data.** The scripts read official source downloads and a per-version recipe table. Analysis also reads study metadata files. [Data formats](docs/data.md)
 <!-- TODO: data URL -->
 
-![VisualDecision data workflow. Source downloads and recipes are converted into versioned inputs. Native choices go directly to analysis, while generated answers first pass through blind extraction. The observations and study metadata produce the result tables.](docs/assets/data-workflow.svg)
+<p align="center">
+  <img src="docs/assets/data-workflow.svg" width="600" alt="Data workflow. Build versions from source datasets and recipes, run each condition three times, and analyze native choices or blindly extracted text responses alongside study metadata.">
+</p>
 
 ### 1. Prepare sources
 
