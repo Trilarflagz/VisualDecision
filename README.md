@@ -12,6 +12,9 @@
 
 <img src="docs/assets/teaser.svg" width="100%" alt="Three calls return A, A, B on the base image and B, B, B on its variant, and the nine cross-version pairs show how repeat noise and shift contribute to disagreement.">
 
+**[Try the interactive example →](https://trilarflagz.github.io/VisualDecision/#playground)**<br>
+Change any of the six answers to see how repeat noise and visual shift contribute to disagreement.
+
 </div>
 
 > How often does a model change its choice on repeated calls with the same image? How does that compare with disagreement after an answer-preserving change to the image?
@@ -22,7 +25,7 @@ VisualDecision covers 386 questions and 6,504 versions from seven sources across
 
 The 13 conditions include eight native decision APIs or heads and five paired greedy generative controls. Each receives three calls per version. A blind extractor maps free responses to displayed choices. To estimate the shift, we subtract mean within-version disagreement from base–variant disagreement.
 
-The dataset is exploratory. We built it with deterministic checks, model review of visual evidence and independent model review of authored choices, all without human verification.
+Three annotators independently reviewed all 5,561 visual variants across 382 questions. For each variant, they compared the edited image with the original alongside the question, options, and reference answer. They checked that the edit looked natural, that the reference answer remained uniquely correct, and that the visual evidence needed to answer the question was preserved. The annotators did not see model predictions or answer changes. Every variant was accepted by at least two of the three annotators.
 
 ## What we measure
 
@@ -88,14 +91,7 @@ python -m pip install -r requirements.txt
 **Data.** The scripts read official source downloads and a per-version recipe table. Analysis also reads study metadata files. [Data formats](docs/data.md)
 <!-- TODO: data URL -->
 
-```mermaid
-flowchart LR
-    inputs["Source downloads + recipes"] --> prepare[prepare_sources] --> build[build_versions]
-    build --> run["run (13 conditions × R3)"]
-    run --> extract["extract (generative controls only)"] --> analyze[analyze]
-    run -->|native| analyze
-    analyze --> tables[tables]
-```
+![VisualDecision data workflow. Source downloads and recipes are converted into versioned inputs. Native choices go directly to analysis, while generated answers first pass through blind extraction. The observations and study metadata produce the result tables.](docs/assets/data-workflow.svg)
 
 ### 1. Prepare sources
 
