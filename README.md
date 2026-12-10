@@ -4,7 +4,7 @@
 
 ### *Stability of Visual Decision Models*
 
-[![Project page](https://img.shields.io/badge/Project_page-VisualDecision-5D6371?style=flat-square&labelColor=262A35)](https://trilarflagz.github.io/VisualDecision/) [![License: MIT](https://img.shields.io/badge/License-MIT-5D6371?style=flat-square&labelColor=262A35)](LICENSE) <!-- TODO: arXiv badge -->
+[![arXiv:2612.14465](https://img.shields.io/badge/arXiv-2612.14465-B31B1B?style=flat-square&labelColor=262A35)](https://arxiv.org/abs/2612.14465) [![Paper PDF](https://img.shields.io/badge/Paper-PDF-5D6371?style=flat-square&labelColor=262A35)](https://arxiv.org/pdf/2612.14465) [![Project page](https://img.shields.io/badge/Project_page-VisualDecision-5D6371?style=flat-square&labelColor=262A35)](https://trilarflagz.github.io/VisualDecision/) [![License: MIT](https://img.shields.io/badge/License-MIT-5D6371?style=flat-square&labelColor=262A35)](LICENSE)
 
 **386** questions · **6,504** versions · **7** sources · **6** domains · **13** conditions · **3** calls per version
 
@@ -181,9 +181,19 @@ tests/
 
 ## Citation
 
-*VisualDecision: Stability of Visual Decision Models*
-<!-- TODO: arXiv link -->
-<!-- TODO: BibTeX -->
+```bibtex
+@misc{tian2026visualdecisionstabilityvisualdecision,
+  title = {VisualDecision: Stability of Visual Decision Models},
+  author = {Jingqi Tian and Zixiang Xu and Yiheng Du and Xu Jiang and
+            Junyuan Xiao and Xingming Shui and Qingqian Yang and Zhihuan Jiang and
+            Deyi Zhu and Wenhao Zhang and Jiayu Ding and Kuanwei Lin and Hongbo Jin},
+  year = {2026},
+  eprint = {2612.14465},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.14465},
+}
+```
 
 ## Licence
 
